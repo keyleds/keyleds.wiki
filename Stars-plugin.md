@@ -1,7 +1,7 @@
 This plugin implements a blinking stars animation within a [[key group]].<br>
 Stars turn on at random locations, using a random color from a configurable list, then slowly decay to transparency.
 
-The animation has a transparent background, letting whatever is below show through unlit areas. If nothing is wanted behind, use the `fill` plugin with whatever background color you want.
+The animation has a transparent background, letting whatever is below show through unlit areas. If nothing is wanted behind, use the [[fill plugin]] with whatever background color you want.
 
 ## Sample configuration
 
