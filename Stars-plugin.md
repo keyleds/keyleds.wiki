@@ -1,5 +1,3 @@
-# Stars plugin
-
 This plugin implements a blinking stars animation within a group of keys.<br>
 Stars turn on at random locations, using a random color from a configurable list, then slowly decay to transparency.
 
