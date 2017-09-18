@@ -1,6 +1,6 @@
 A key group is a set of named keys. They are used by most plugins to ease configuration.
 
-## Creating key groups
+## Creating key groups
 ### Global key groups
 
 Global key groups are created by adding them to the `groups` dictionary, at the root of the configuration file. global key groups can be used anywhere in the configuration file. They consist of a single list of named keys. Here is an example:
