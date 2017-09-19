@@ -1,5 +1,5 @@
 ### Service Documentation
-
+* [[Starting the service|keyledsd]]
 * **Configuration Syntax**
   * [[Configuration File]]
   * [[Key Groups|key group]]
@@ -13,3 +13,5 @@
   * [[Stars Plugin]]
 
 ### Command-line Tool Documentation
+* [[Main documentation|keyledsctl]]
+* [[Examples|keyledsctl examples]]
