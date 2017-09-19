@@ -4,16 +4,16 @@ It also has the ability to fill all the keyboard with a base color, providing a 
 ## Sample configuration
 
 Turn `arrows` key group translucide green and `function` key group full yellow. This assumes those key group are defined in other part of the configuration file:
-
-    - plugin: fill
-      arrows: 00ff0080
-      functions: yellow
-
+```yaml
+- plugin: fill
+  arrows: 00ff0080
+  functions: yellow
+```
 Turn the whole keyboard black (useful as first effect in a list, if next effects don't paint all keys:
-
-    -  plugin: fill
-       color: black
-
+```yaml
+-  plugin: fill
+   color: black
+```
 ## Options
 
 * **`color`**: if present, this color will be applied to all keys, before applying group-specific colors. This allows creating a background.
