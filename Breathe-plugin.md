@@ -4,11 +4,12 @@ The target key group goes from the specified [[color]] to full transparent and b
 The animation has a transparent background. If nothing is wanted behind, use the [[fill plugin]] with whatever background color you want. Black is usually a good default choice behind a breathing effect.
 
 ## Sample configuration
-
-    - plugin: breathe
-      group: some-key-group
-      period: 4000
-      color: green
+```yaml
+- plugin: breathe
+  group: some-key-group
+  period: 4000
+  color: green
+```
 
 ## Options
 
