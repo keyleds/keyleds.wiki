@@ -4,13 +4,13 @@ A key group is a set of named keys. They are used by most plugins to ease config
 ### Global key groups
 
 Global key groups are created by adding them to the `groups` dictionary, at the root of the configuration file. global key groups can be used anywhere in the configuration file. They consist of a single list of named keys. Here is an example:
-
-    groups:
-        functions: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12]
-        alpha: [a, b, c, d, e, f, g, h, i, j, k, l, m,
-                n, o, p, q, r, s, t, u, v, w, x, y, z]
-        arrows: [left, right, up, down]
-
+```yaml
+groups:
+    functions: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12]
+    alpha: [a, b, c, d, e, f, g, h, i, j, k, l, m,
+            n, o, p, q, r, s, t, u, v, w, x, y, z]
+    arrows: [left, right, up, down]
+```
 This example defines three global key groups, with the expected keys.
 
 ### Local key groups
