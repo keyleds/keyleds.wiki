@@ -4,3 +4,5 @@ Many plugins deal with key colors. They do so in a homogeneous way. Colors can b
 * `RRGGBB`: a string of three hexadecimal values, specifying red, green, blue values in that order. Same as before, except color is always fully opaque.
 * `name`: one of W3C-defined [extended color keywords](https://www.w3.org/TR/css3-color/#svg-color). Always fully opaque.
 * `logitech`: the exact string `logitech`. Specifies color `00CDFF`, fully opaque. This is the default color used by Logitech keyboards if no software controls them.
+
+Note that for debugging purposes, using an invalid color specification purposefully cause the program to terminate.
