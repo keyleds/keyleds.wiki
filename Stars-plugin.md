@@ -4,15 +4,15 @@ Stars turn on at random locations, using a random color from a configurable list
 The animation has a transparent background, letting whatever is below show through unlit areas. If nothing is wanted behind, use the [[fill plugin]] with whatever background color you want.
 
 ## Sample configuration
-
-    - plugin: stars
-      group: some-key-group
-      number: 20
-      duration: 3000
-      color0: white
-      color1: yellow
-      color2: beige
-
+```yaml
+- plugin: stars
+  group: some-key-group
+  number: 20
+  duration: 3000
+  color0: white
+  color1: yellow
+  color2: beige
+```
 ## Options
 
 * **`group`**: the name of a [[key group]] to play the animation in. If missing, the animation will use the whole keyboard.
