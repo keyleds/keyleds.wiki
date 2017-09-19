@@ -1,4 +1,4 @@
-### Service Documentation
+### Service Documentation: keyledsd
 * [[Starting the service|keyledsd]]
 * **Configuration Syntax**
   * [[Configuration File]]
@@ -12,6 +12,6 @@
   * [[Wave Plugin]]
   * [[Stars Plugin]]
 
-### Command-line Tool Documentation
+### Command-line Tool Documentation: keyledsctl
 * [[Main documentation|keyledsctl]]
 * [[Examples|keyledsctl examples]]
