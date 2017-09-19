@@ -23,7 +23,7 @@ Display a diagonal wave effect cycling through the color wheel over 4 seconds:
 
 * **`group`**: the name of a [[key group]] to play the animation in. If missing, the animation uses the whole keyboard.
 * **`period`**: how long it takes the wave to advance its full length, in milliseconds. For instance, if key `A` is red right now and `period` is 4000, then it will be red again in 4 seconds. So the higher this value is, the slower the wave moves.
-* **`length`**: the width of the wave, in 1000th of keyboard width. For instance, if `length` is 500 and the left-most key of the keyboard is red, then keys at the exact middle of the keyboard are red too. On the other hand, if `length` is 2000, only have of the configured colors are visible at any given time. Another way to see it is, the lower `length` is, the more packed the wave looks. The higher, the more spread out.
+* **`length`**: the width of the wave, in 1000th of keyboard width. For instance, if `length` is 500 and the left-most key of the keyboard is red, then keys at the exact middle of the keyboard are red too. On the other hand, if `length` is 2000, only half of the configured colors are visible at any given time. Another way to see it is, the lower `length` is, the more packed the wave looks. The higher, the more spread out.
 * **`direction`**: the direction the wave moves towards. Given as an angle in degrees: 0 towards the top, 90 towards the right, 180 towards the bottom, 270 towards the left. Intermediate values for diagonals.
 * **`colorN`**: with `N` starting at 0. The list of [[colors|color]] to cycle through. Transparency is supported, for instance the list `ff000000, ff0000ff` displays a red wave going from fully opaque to fully transparent.
 
