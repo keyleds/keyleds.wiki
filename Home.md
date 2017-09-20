@@ -1,4 +1,4 @@
-### Service Documentation: keyledsd
+### Service
 * [[Installing]]
 * [[Starting the service|keyledsd]]
 * **Configuration Syntax**
@@ -13,6 +13,9 @@
   * [[Wave Plugin]]
   * [[Stars Plugin]]
 
-### Command-line Tool Documentation: keyledsctl
+### Command-line Tool
 * [[Main documentation|keyledsctl]]
 * [[Examples|keyledsctl examples]]
+
+### Python Bindings
+* [[Main documentation|python bindings]]
