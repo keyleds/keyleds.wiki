@@ -36,7 +36,7 @@ For non-standard keys, a key block can be set with `-b`. It applies for all subs
 ```console
 $ keyledsctl set-leds -b modes 1=red 2=blue -b keys 1=yellow
 ```
-Known key blocks are: `keys`, ̀media`, `gkeys`, `logo` and `modes`.
+Known key blocks are: `keys`, `media`, `gkeys`, `logo` and `modes`.
 
 Lastly, while special key blocks just use the key number, keys in the `keys` block are looked up in a keycode translation table. This means “1” is recognized as key “1” (actual numeric value 0x02). To force a numeric code, either prepend it with a 0 (`01=yellow`) or use hexadecimal (`x1=yellow`).
 
