@@ -1,4 +1,5 @@
 ### Service Documentation: keyledsd
+* [[Installing]]
 * [[Starting the service|keyledsd]]
 * **Configuration Syntax**
   * [[Configuration File]]
