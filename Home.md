@@ -15,7 +15,6 @@
 
 ### Command-line Tool
 * [[Main documentation|keyledsctl]]
-* [[Examples|keyledsctl examples]]
 
 ### Python Bindings
 * [[Main documentation|python bindings]]
