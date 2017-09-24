@@ -20,7 +20,7 @@ Package for Debian currently needs sponsorship from a sanctioned developer. See 
     curl -sL https://github.com/spectras/keyleds/archive/v0.5.0.tar.gz|tar xzf -
     mv keyleds-*/ keyleds/
     tar czf keyleds_0.5.0.orig.tar.gz --exclude=debian keyleds
-    cd keyleds && dpkg-buildpackage -us -uc
+    cd keyleds && dpkg-buildpackage -us -uc -d
 
 Replace the `0.5.0` with the version you want to install. See [this page](https://github.com/spectras/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_0.5.0-1_amd64.deb`.
 
