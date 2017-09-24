@@ -16,7 +16,7 @@ Install from the [official PPA](https://launchpad.net/~spectras/+archive/ubuntu/
 ### OpenSUSE
 Install from the [official RPM build](https://build.opensuse.org/package/show/home:spectras/keyleds):
 
-    zypper addrepo https://download.opensuse.org/repositories/home:spectras/openSUSE_Tumbleweed/home:spectras.repo
+    zypper addrepo https://download.opensuse.org/repositories/home:spectras/openSUSE_Tumbleweed/ home:spectras.repo
     zypper refresh
     zypper install keyleds
 
