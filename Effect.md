@@ -57,5 +57,66 @@ Notice how the formula only uses the alpha value of α<sub>b</sub> and not α<su
 
 *As a sidenote, since this can be computationally intensive, keyleds uses an SSE2-optimized routine when available.*
 
-### Composition Examples
-(todo)
+### Playing With Composition
+Most plugins allows composition through three mechanisms:
+1. By only applying to a subset of keys. This is accomplished by letting the other keys' alpha value at 0 (fully transparent).
+2. By their inherent feature. For instance, the [[breathe plugin]] does its breathing effect by modifying the alpha value, slowly going from its nominal value to full transparency and back again.
+3. By supporting an alpha value when they read [[colors|color]] from their configuration, enabling you to directly specify half-transparent colors.
+
+**Example:**
+```yaml
+example-effect:
+    plugins:
+        - plugin: fill
+          color: darkblue
+        - plugin: fill
+          vowels: green
+```
+According to the [[fill plugin]] documentation:
+* the first plugin of this list fills all keys with opaque blue color.
+* the second plugin of this list sets all keys from the `vowels` group to opaque green and let other keys in its *private render target* transparent.
+Thus the resulting effect: a full blue keyboard with green vowels.
+
+** Broken Example:**
+```yaml
+broken-effect:
+    plugins:
+        - plugin: fill
+          vowels: green
+        - plugin: fill
+          color: darkblue
+```
+Those are the same plugins but in reverse order. Now the keyboard is all blue! This is because the second plugin sets all keys to opaque blue in its *private render target*. Therefore, it masks the vowels.
+
+**Trickier Example:**
+```yaml
+trickier-effect-1:
+    groups: { functions: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12] }
+    plugins:
+        - plugin: fill
+          color: black
+        - plugin: fill
+          functions: red
+        - plugin: breathe
+          color: green
+trickier-effect-2:
+    groups: { functions: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12] }
+    plugins:
+        - plugin: fill
+          color: black
+        - plugin: breathe
+          color: green
+        - plugin: fill
+          functions: red
+```
+Do you notice the difference? Let's explain those. First, it's important to know the [[breathe plugin]] does not go from a color to another, it goes from a color to the same color, but fully transparent. This means the breathing color gradually hides whatever is below, then gradually let it be seen through again. Knowing this:
+* **trickier-effect-1**:
+    1. Set the keyboard to all black (used as background, since other plugins don't fill all keys).
+    2. Set function keys to red (fully opaque, so they completely hide the black colors we just gave them).
+    3. Green breathing effect on all keyboard, slowly animated from fully opaque green to full transparent green.
+  The result is the whole keyboard breathes. Function keys breathe from red to green while other keys breathe from black to green.
+* **trickier-effect-2**:
+    1. Set the keyboard to all black (used as background, since other plugins don't fill all keys).
+    2. Green breathing effect on all keyboard, slowly animated from fully opaque green to full transparent green.
+    3. Set function keys to red (fully opaque, so they completely hide whatever is below).
+  The result is function keys are fixed red while other keys breathe from black to green. In that scenario, the breathing applied on step 2 to the functions keys is hidden.
