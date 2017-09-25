@@ -6,7 +6,7 @@ The configuration file controls the behavior of keyledsd service. It defines eff
 * [Syntax Guide](#syntax)
 
 ## Path
-keyledsd follows the [XDG basedir specification|https://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html]. This means that when starting up, keyledsd looks for a configuration file named `keyledsd.conf` in the following locations:
+keyledsd follows the [XDG basedir specification](https://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html). This means that when starting up, keyledsd looks for a configuration file named `keyledsd.conf` in the following locations:
 * Your `$XDG_CONFIG_HOME` directory. If not set, it resolves to`$HOME/.config/keyledsd.conf`.
 * Each directory defined in ̀$XDG_CONFIG_DIRS`, in order.
 * Lastly, the `/etc/keyledsd.conf` file. This file is shipped in keyleds packages, including example configuration.
