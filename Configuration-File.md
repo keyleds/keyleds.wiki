@@ -96,7 +96,7 @@ See the shipped [example configuration file](https://github.com/spectras/keyleds
 
 ## Syntax
 
-The configuration file uses YAML syntax. It can get complex if one wants it to, but for most purposes, it boils down to:
+The configuration file uses YAML1.1 syntax. It can get complex if one wants it to, but for most purposes, it boils down to:
 * Indentation matters. All lines at the same indentation level are siblings, belonging to the first less-indented line above. See examples below.
 * A mapping *(key → value pairs)* is defined by simply putting indented `key: value` lines.
   ```yaml
@@ -115,4 +115,7 @@ The configuration file uses YAML syntax. It can get complex if one wants it to, 
 * Anything that is neither a mapping nor a list and contains no special characters is a regular value. In above examples, `Antoine`, `name`, `oranges` are all regular values.
 * Values with special characters (colons `:`, commas `,`, pipe `|`, ampersand `&`, asterisk `*`, hash `#`) must be quoted: `"f|o&o:b*a#r"`.
 
-That's about it, though it's possible to get [more complicated](https://en.wikipedia.org/wiki/YAML) should one need to.
+That's about it, though it's possible to get [more complicated](https://en.wikipedia.org/wiki/YAML) should one need to. If you take that path, you should note that:
+* Aliases support is partial for now. It works on all literal values and key groups.
+* All literals are read as strings. Settings consumed as numbers are converted later on, using decimal notation. Colors are converted later on, using a [[specific syntax|color]].
+* Tags are not supported.
