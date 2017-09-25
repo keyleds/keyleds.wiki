@@ -4,8 +4,8 @@ This project supports all Logitech USB keyboards, on most keyboard layouts. The 
 
 ## Features
 
-* Flexible per-application RGB settings with key groups.
-* Can react to window title changes, enabling switching profiles based on current webpage in browser or open file extension in editors.
+* Flexible per-application RGB settings with [[key groups|Key group]].
+* Can react to window title changes, enabling switching [[profiles|Configuration file#profile]] based on current webpage in browser or open file extension in editors.
 * Features improved animation plugins, with key group support:
 
     * [[Fixed colors|Fill plugin]].
@@ -19,10 +19,9 @@ This project supports all Logitech USB keyboards, on most keyboard layouts. The 
 * Systemd **session support**, detecting user switches so multiple users can use the service without them fighting over keyboard control.
 * Supports **multi-keyboard** with different configuration per keyboard.
 
-And a few goodies:
-
-* **Command-line tool** for your scripting needs and extended configuration (set game-mode keys, change report rate, see USB exchanges…).
-* Optimized pure **C library**.
-* **Python3 bindings** for the library.
+**And a few goodies:**
+* **[[Command-line tool|keyledsctl]]** for your scripting needs and extended configuration (set game-mode keys, change report rate, see USB exchanges…).
+* Optimized pure **[C library](https://github.com/spectras/keyleds/blob/master/libkeyleds/include/keyleds.h)**.
+* **[[Python3 bindings|Python bindings]]** for the library.
 
 Feedback, feature ideas, pull requests are [welcome](https://github.com/spectras/keyleds/issues)!
