@@ -1,7 +1,7 @@
 # Service
 * [[Installing]]
 * [[Starting and Stopping|keyledsd]]
-* [[DBus Interface]]
+* [[DBus Interface (scripting)]]
 # Configuration
 * [[Configuration File]]
 * [[Key Groups|key group]]
