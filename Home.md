@@ -10,18 +10,19 @@ This project supports all Logitech USB keyboards, on most keyboard layouts. The 
 
     * [[Fixed colors|Fill plugin]].
     * [[Breathing effect|Breathe plugin]] (transparency-based).
-    * [[Wave effect|Wave plugin]] (wavelength, speed and direction fully configurable, supports arbitrary color list with transparency).
+    * [[Wave effect|Wave plugin]] (fully configurable, with transparency).
     * [[Stars effect|Stars plugin]] (number, color list and light duration configurable).
-    * [[Keypress feedback effect|Feedback plugin]] (as all plugins, can be composited).
+    * Keypress [[feedback effect|Feedback plugin]].
 
 * Several plugins can be active at once, and [[composited|effect#compositing-plugins]] with alpha blending to build complex effects.
-* Systemd session support, detecting user switches so multiple users can use the service without them fighting over keyboard control.
-* Supports multi-keyboard with different configuration per keyboard.
+* Effects can be controlled through the [[DBus interface]], if scripting is your thing.
+* Systemd **session support**, detecting user switches so multiple users can use the service without them fighting over keyboard control.
+* Supports **multi-keyboard** with different configuration per keyboard.
 
 And a few goodies:
 
-* Command-line tool for your scripting needs and extended configuration (set game-mode keys, change report rate, see USB exchanges…).
-* Optimized pure C library.
-* Python3 bindings for the library.
+* **Command-line tool** for your scripting needs and extended configuration (set game-mode keys, change report rate, see USB exchanges…).
+* Optimized pure **C library**.
+* **Python3 bindings** for the library.
 
 Feedback, feature ideas, pull requests are [welcome](https://github.com/spectras/keyleds/issues)!
