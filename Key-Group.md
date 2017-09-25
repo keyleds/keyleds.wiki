@@ -15,14 +15,13 @@ This example defines three global key groups, with the expected keys.
 
 ### Local key groups
 
-It might be useful to define key groups to be used only within certain profiles. For instance, imagine setting up key colors for a game, it can be useful to create a `movement` group, a `spells` group, and so on, without clobbering the global group list as other games might have their own `movement` group.
+It might be useful to define key groups to be used only within certain effects. For instance, imagine setting up key colors for a game, it can be useful to create a `movement` group, a `spells` group, and so on, without clobbering the global group list as other games might have their own `movement` group.
 
-To do so, simply add a `groups` entry to a profile. Key groups defined there will have profile visibility. In addition, if they have the same name as a global key group, they will take precedence.
+To do so, simply add a `groups` entry to an [[effect]]. Key groups defined there will have effect scope. In addition, if they have the same name as a global key group, they will take precedence.
 
 ## Key group tips
 
 * Key names are resolved independently for each device.
 * Unknown key names are ignored with a warning in the log output. The assumption is the key in question could be intended for another device. This allows using the same group for several keyboards.
 * Valid key names can come either from the [layout file](https://github.com/spectras/keyleds/tree/master/keyledsd/layouts) of from the [built-in list](https://github.com/spectras/keyleds/blob/master/libkeyleds/src/strings.c#L86).
-
-
+* Starting the service debug output (`keyledsd -vvv`) will display all pressed keys, which might be useful when building one's configuration.
