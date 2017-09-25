@@ -4,6 +4,7 @@
 * **Configuration Syntax**
   * [[Configuration File]]
   * [[Key Groups|key group]]
+  * [[Effects|effect]]
   * [[Colors|color]]
   * [[Lookups|lookup]]
 
@@ -12,6 +13,7 @@
   * [[Breathe Plugin]]
   * [[Wave Plugin]]
   * [[Stars Plugin]]
+  * [[Feedback Plugin]]
 
 ### Command-line Tool
 * [[Main documentation|keyledsctl]]
