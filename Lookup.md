@@ -31,6 +31,8 @@ This list should increase as new features are added. As of now, the following lo
 * `name`: matches active window title. On the technical side, it is `_NET_WM_NAME`, falling back to `WM_NAME` if not defined.
 * `id`: matches active window id. Not too useful, except for value `0` (no active window). Mostly used internally to detect switches between similar windows.
 
+It is also possible to add custom lookups to control the behavior of the service through [[DBus for scripting|DBus interface]].
+
 ## Examples
 Match Kate text editor:
 ```yaml
@@ -54,5 +56,3 @@ Match KDE screensaver (taking advantage of the fact it's one of the rare applica
 lookup:
     class: ^$
 ```
-
-
