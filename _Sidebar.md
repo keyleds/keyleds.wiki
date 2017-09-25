@@ -1,5 +1,5 @@
 # Service
-* [[Installing]]
+* **[[Installing]]**
 * [[Starting and Stopping|keyledsd]]
 * [[DBus Interface (scripting)]]
 # Configuration
