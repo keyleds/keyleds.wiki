@@ -18,7 +18,7 @@ Each lookup defines one [regular expression](http://en.cppreference.com/w/cpp/re
 * `+` makes previous match a “one-or-more” match: `ba+r` matches `bar`, `baar`, `baaar`, … but not `br`.
 * `?` makes previous match optional (“zero-or-one”): `ba?r` matches `br` and `bar` and nothing else.
 * Parenthesizes build groups for use with other operators: `(ba)+r` matches `bar`, `babar`, `bababar`, … 
-* Square brackets match a set of characters: `foo[abc1-3]` matches `fooa`, `foob`, `fooc`, ̀foo1`, `foo2` and `foo3`.
+* Square brackets match a set of characters: `foo[abc1-3]` matches `fooa`, `foob`, `fooc`, `foo1`, `foo2` and `foo3`.
 
 There is much more to it, have a look at the [full reference](http://en.cppreference.com/w/cpp/regex/ecmascript).
 
