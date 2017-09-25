@@ -50,10 +50,12 @@ Since almost all plugins use alpha blending, here is a brief primer. The idea of
 * gray color if fully transparent: we see the background through it.
 * gray with red tint if partially opaque, the strength of that tint depending on actual alpha value.
 
-The exact formula is:<br>
+The exact formula for blending colors _A (R<sub>a</sub>, G<sub>a</sub>, B<sub>a</sub>, α<sub>a</sub>)_ and _B (R<sub>b</sub>, G<sub>b</sub>, B<sub>b</sub>, α<sub>b</sub>)_ is:<br>
 &nbsp;![](http://chart.apis.google.com/chart?cht=tx&chl=\begin{array}{lcl}f_R(R_a,%20R_b)=(1-\alpha_b)\times%20R_a%2b\alpha_b\times%20R_b\\\\f_G(G_a,%20G_b)=(1-\alpha_b)\times%20G_a%2b\alpha_b\times%20G_b\\\\f_B(B_a,%20B_b)=(1-\alpha_b)\times%20B_a%2b\alpha_b\times%20B_b\end{array})
 
-As a sidenote, since this can be computationally intensive, keyleds uses an SSE2-optimized routine when available.
+Notice how the formula only uses the alpha value of α<sub>b</sub> and not α<sub>a</sub>? This is why the order of plugins in an effect matters. Remember: plugins in the effect go from bottom to top.
+
+*As a sidenote, since this can be computationally intensive, keyleds uses an SSE2-optimized routine when available.*
 
 ### Composition Examples
 (todo)
