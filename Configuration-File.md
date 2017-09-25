@@ -113,4 +113,4 @@ The configuration file uses YAML syntax. It can get complex if one wants it to, 
 * Anything that is neither a mapping nor a list and contains no special characters is a regular value. In above examples, `Antoine`, `name`, `oranges` are all regular values.
 * Values with special characters (colons `:`, commas `,`, pipe `|`, ampersand `&`, asterisk `*`, hash `#`) must be quoted: `"f|o&o:b*a#r"`.
 
-That's about it, though it's possible to get [more complicated|https://en.wikipedia.org/wiki/YAML] should one need to.
+That's about it, though it's possible to get [more complicated](https://en.wikipedia.org/wiki/YAML) should one need to.
