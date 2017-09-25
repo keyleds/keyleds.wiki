@@ -5,7 +5,7 @@ The configuration file controls the behavior of keyledsd service. It defines eff
 * [Sections](#sections)
 * [Syntax Guide](#syntax)
 
-While reading through this page, have the [example configuration file](https://github.com/spectras/keyleds/blob/master/keyledsd/keyledsd.conf.sample) handy!
+While reading this page, keep the **[example configuration file](https://github.com/spectras/keyleds/blob/master/keyledsd/keyledsd.conf.sample)** handy!
 
 ## Path
 keyledsd follows the [XDG basedir specification](https://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html). This means that when starting up, keyledsd looks for a configuration file named `keyledsd.conf` in the following locations:
