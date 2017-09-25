@@ -33,6 +33,19 @@ This list should increase as new features are added. As of now, the following lo
 
 It is also possible to add custom lookups to control the behavior of the service through [[DBus for scripting|DBus interface]].
 
+## Finding Out Lookups
+
+The best way to find out what lookup values you can use is to start the service in verbose mode:
+```bash
+killall keyledsd    # shutdown service if it is running
+keyledsd -vv
+```
+The service will then display every context change on its log output. Look for lines like this one:
+```
+<I>service: setContext (class=konsole, id=111149057, instance=konsole, title=build : keyledsd — Konsole)
+```
+Those are the values that can be used in lookups.
+
 ## Examples
 Match Kate text editor:
 ```yaml
