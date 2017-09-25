@@ -77,7 +77,7 @@ According to the [[fill plugin]] documentation:
 * the second plugin of this list sets all keys from the `vowels` group to opaque green and let other keys in its *private render target* transparent.
 Thus the resulting effect: a full blue keyboard with green vowels.
 
-** Broken Example:**
+**Broken Example:**
 ```yaml
 broken-effect:
     plugins:
@@ -114,9 +114,16 @@ Do you notice the difference? Let's explain those. First, it's important to know
     1. Set the keyboard to all black (used as background, since other plugins don't fill all keys).
     2. Set function keys to red (fully opaque, so they completely hide the black colors we just gave them).
     3. Green breathing effect on all keyboard, slowly animated from fully opaque green to full transparent green.
+
   The result is the whole keyboard breathes. Function keys breathe from red to green while other keys breathe from black to green.
 * **trickier-effect-2**:
     1. Set the keyboard to all black (used as background, since other plugins don't fill all keys).
     2. Green breathing effect on all keyboard, slowly animated from fully opaque green to full transparent green.
     3. Set function keys to red (fully opaque, so they completely hide whatever is below).
+
   The result is function keys are fixed red while other keys breathe from black to green. In that scenario, the breathing applied on step 2 to the functions keys is hidden.
+
+--------
+
+Have cool ideas? Go try them now and post them in the [cool effects repository](https://github.com/spectras/keyleds/issues/8).<br>
+No idea? Follow the same link and see what others have done.
