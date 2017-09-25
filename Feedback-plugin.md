@@ -14,3 +14,8 @@ The animation has a transparent background, so it can be stacked on top of other
 
 * **`duration`**: how long the keys take to fade out to complete transparency, in milliseconds.
 * **`color`**: the [[color]] of pressed keys at the beginning of the effect. May be translucide. If omitted, defaults to fully opaque white.
+
+## Notes
+
+* Some keys such as `fn` do not send events. Those keys therefore cannot show feedback.
+* Special keys such as G-keys show up as aliases for other keys and might trigger feedback on the wrong key. This can certainly be solved, but I don't have that kind of hardware to test. If you have such device and are open to helping with this, please [open a ticket](https://github.com/spectras/keyleds/issues).
