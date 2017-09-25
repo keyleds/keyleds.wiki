@@ -85,6 +85,8 @@ profiles:
 Each profile defines a set of [[lookups|lookup]] that are matched against current environment status. 
 When all its lookups match, the profile becomes candidate for activation. At the end of the evaluation, the last (bottom-most) candidate for activation is selected as active profile. TL;DR: *“last matching profile wins”*.
 
+The effect(s) selected by the active profile are enabled and start playing. Note that the profile may select either a single effect with singular `effect: effect-name` or multiple effects with plural `effects: [name1, name2, ...]`. In the latter case, effects are stacked on top of each other, from left to right. See the [[effect documentation|effect]] for details.
+
 Two special profiles can be defined: `__default__` profile is activated when no candidate for activation are found in the evaluation. And `__overlay__` is always active, its effects being drawn on top of the active profile's effects.
 
 Profiles that define a device list are only considered on matching keyboards. Even special profiles. Lastly, if no profile matches and neither `__default__` nor `__overlay__` are defined, keyledsd stops refreshing the keyboard.
