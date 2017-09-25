@@ -1,22 +1,27 @@
-### Service
-* [[Installing]]
-* [[Starting the service|keyledsd]]
-* **Configuration Syntax**
-  * [[Configuration File]]
-  * [[Key Groups|key group]]
-  * [[Effects|effect]]
-  * [[Colors|color]]
-  * [[Lookups|lookup]]
+Userspace service for Logitech keyboards with per-key RGB LEDs.
 
-* **Animation Plugins**
-  * [[Fill Plugin]]
-  * [[Breathe Plugin]]
-  * [[Wave Plugin]]
-  * [[Stars Plugin]]
-  * [[Feedback Plugin]]
+This project supports all Logitech USB keyboards, on most keyboard layouts. The service is obviously only useful with those featuring per-key light control.
 
-### Command-line Tool
-* [[Main documentation|keyledsctl]]
+## Features
 
-### Python Bindings
-* [[Main documentation|python bindings]]
+* Flexible per-application RGB settings with key groups.
+* Can react to window title changes, enabling switching profiles based on current webpage in browser or open file extension in editors.
+* Features improved animation plugins, with key group support:
+
+    * [[Fixed colors|Fill plugin]].
+    * [[Breathing effect|Breathe plugin]] (transparency-based).
+    * [[Wave effect|Wave plugin]] (wavelength, speed and direction fully configurable, supports arbitrary color list with transparency).
+    * [[Stars effect|Stars plugin]] (number, color list and light duration configurable).
+    * [[Keypress feedback effect|Feedback plugin]] (as all plugins, can be composited).
+
+* Several plugins can be active at once, and [[composited|effect#compositing-plugins]] with alpha blending to build complex effects.
+* Systemd session support, detecting user switches so multiple users can use the service without them fighting over keyboard control.
+* Supports multi-keyboard with different configuration per keyboard.
+
+And a few goodies:
+
+* Command-line tool for your scripting needs and extended configuration (set game-mode keys, change report rate, see USB exchanges…).
+* Optimized pure C library.
+* Python3 bindings for the library.
+
+Feedback, feature ideas, pull requests are [welcome](https://github.com/spectras/keyleds/issues)!
