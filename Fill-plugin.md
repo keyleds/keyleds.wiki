@@ -19,4 +19,4 @@ Turn the whole keyboard black (useful as first effect in a list, if next effects
 * **`color`**: if present, this color will be applied to all keys, before applying group-specific colors. This allows creating a background.
 * **`<group name>`**: each of those line must name one [[key group]]. That key group will be applied the given [[color]].
 
-**This plugin does not support transparent colors**. Yet.
+**This plugin does not support transparent color specifications**. Yet.
