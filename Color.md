@@ -5,4 +5,4 @@ Many plugins deal with key colors. They do so in a homogeneous way. Colors can b
 * `name`: one of W3C-defined [extended color keywords](https://www.w3.org/TR/css3-color/#svg-color). Always fully opaque.
 * `logitech`: the exact string `logitech`. Specifies color `00cdff`, fully opaque. This is the default color used by Logitech keyboards if no software controls them.
 
-Starting with release 0.6, invalid color specifications are usually replaced with opaque black.
+Starting with release 0.6, invalid color specifications are usually replaced with opaque black, to allow a smoother experience when live-reloading the configuration.
