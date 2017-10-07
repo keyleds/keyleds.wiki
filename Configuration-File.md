@@ -1,5 +1,7 @@
 The configuration file controls the behavior of keyledsd service. It defines effects, and when to enable them.
 
+The configuration file is automatically reloaded when keyledsd detects is has changed. If the new configuration contains errors, it is not applied.
+
 **Summary:**
 * [Path](#path)
 * [Sections](#sections)
