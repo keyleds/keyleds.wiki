@@ -98,3 +98,43 @@ This interface talks to a single device's manager. Each active device create a s
 
 The DeviceManager interface has no method.
 
+## DBus-send Examples
+### Getting the list of loaded plugins
+```console
+$ dbus-send --print-reply --session --dest=org.etherdream.KeyledsService /Service org.freedesktop.DBus.Properties.Get string:org.etherdream.keyleds.Service string:plugins
+variant       array [
+      string "breathe"
+      string "feedback"
+      string "fill"
+      string "wave"
+      string "stars"
+   ]
+```
+
+## PyDBus Examples
+### Getting the list of loaded plugins
+```pycon
+>>> import pydbus
+>>> service = pydbus.SessionBus().get('org.etherdream.KeyledsService', '/Service')
+>>> service.plugins
+['breathe', 'feedback', 'fill', 'wave', 'stars']
+```
+
+### Listing the serial of connected devices
+```pycon
+>>> import pydbus
+>>> service = pydbus.SessionBus().get('org.etherdream.KeyledsService', '/Service')
+>>> devices = [pydbus.SessionBus().get('org.etherdream.KeyledsService', objpath)
+               for objpath in service.devices]
+>>> [device.serial for device in devices]
+['086D345E1263', '085335581326']
+```
+
+### Simulating a keypress on backspace key of first device
+```pycon
+>>> import pydbus
+>>> service = pydbus.SessionBus().get('org.etherdream.KeyledsService', '/Service')
+>>> device = pydbus.SessionBus().get('org.etherdream.KeyledsService', service.devices[0])
+>>> key_dictionary = dict((key[1], key[0]) for key in device.keys)
+>>> service.sendKeyEvent(device.serial, key_dictionary['BACKSPACE'])
+```
