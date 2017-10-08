@@ -113,6 +113,15 @@ variant       array [
 ```
 
 ## PyDBus Examples
+### Setting up pydbus
+Though it's not usually installed, its main dependency is, which makes it tricky to install correctly. Do this:
+```console
+$ virtualenv -p python3 --system-site-packages env
+$ . env/bin/activate
+$ pip install pydbus
+```
+The key is the `--system-site-packages`, that ensures its dependency is visible from the created environment. This is required as it cannot be installed from `pip`.
+
 ### Getting the list of loaded plugins
 ```pycon
 >>> import pydbus
