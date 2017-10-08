@@ -1,6 +1,7 @@
 While running, keyledsd exposes a DBus interface, allowing external programs and scripts to manipulate it.
 
-* Go straight to [[interface documentation|DBus interface (scripting)#exposed-interfaces]]
+* Go straight to [[interface documentation|#exposed-interfaces]].
+* Or see a few [[examples|#dbus-send-examples]].
 
 ## Using the DBus interface
 There are many APIs out there to connect to DBus, I will focus on those used for scripting: `dbus-send` cli tool and `pydbus` library for python.
