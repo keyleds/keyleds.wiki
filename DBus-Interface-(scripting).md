@@ -1,6 +1,6 @@
 While running, keyledsd exposes a DBus interface, allowing external programs and scripts to manipulate it.
 
-* Go straight to [[interface documentation|DBus interface (scripting)#Exposed-Interfaces]]
+* Go straight to [[interface documentation|DBus interface (scripting)#exposed-interfaces]]
 
 ## Using the DBus interface
 There are many APIs out there to connect to DBus, I will focus on those used for scripting: `dbus-send` cli tool and `pydbus` library for python.
@@ -21,8 +21,8 @@ This sends a simple ̀Ping` message to the root object of keyleds. Leftmost argu
 Most DBus interactions consist of requests like this one. Some of them, link Ping above, take no argument. Others required additional data to work on. In this case, it comes after the method name. For instance, let's set a context value on the `/Service` object, using `setContextValue` request:
 ```console
 $ dbus-send --session --dest=org.etherdream.KeyledsService /Service org.etherdream.keyleds.Service.setContextValue string:my-key string:foobar
-method return time=1507476169.503973 sender=:1.12395 -> destination=:1.12679 serial=83 reply_serial=2
-# Let's see if it worked...
+
+# Let's see if it worked... note how we read a property
 $ dbus-send --print-reply --session --dest=org.etherdream.KeyledsService /Service org.freedesktop.DBus.Properties.Get string:org.etherdream.keyleds.Service string:context
 variant       array [
       dict entry(string "class" string "konsole")
