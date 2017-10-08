@@ -1,4 +1,4 @@
-While running, keyledsd exposes a DBus interface, allowing external programs and scripts to manipulate it.
+While running, keyledsd exposes a [DBus](https://en.wikipedia.org/wiki/D-Bus) interface, allowing external programs and scripts to manipulate it.
 
 * Go straight to [[interface documentation|DBus Interface (scripting)#exposed-interfaces]].
 * Or see a few [[examples|DBus Interface (scripting)#dbus-send-examples]].
@@ -14,7 +14,7 @@ Let's start with the most basic command: testing DBus connection to keyleds:
 ```bash
 dbus-send --print-reply --session --dest=org.etherdream.KeyledsService / org.freedesktop.DBus.Peer.Ping
 ```
-This sends a simple ̀Ping` message to the root object of keyleds. Leftmost arguments tell `dbus-send` we want to print result from our request, that we will use user session bus and that we want to talk to Keyleds. Interesting arguments are the two last ones:
+This sends a simple `Ping` message to the root object of keyleds. Leftmost arguments tell `dbus-send` we want to print result from our request, that we will use user session bus and that we want to talk to Keyleds. Interesting arguments are the two last ones:
 
 * The `/` is the path to the object we want to talk to, inside the service. Here, the root object. It does nothing, but is a good target for testing.
 * The `org.freedesktop.DBus.Peer.Ping` is the name of the method we want to call. Rightmost part is the actual name, everything before is the dot-path of an *interface*, that is a set of properties and methods revolving around one feature or concern.
@@ -58,7 +58,7 @@ Most DBus interactions consist of requests like this one. The workflow is always
 >>> service = pydbus.SessionBus().get('org.etherdream.KeyledsService', '/Service')
 >>> service.setContextValue('my-key', 'foobaz')
 >>> print(service.context)
-{'instance': 'konsole', 'class': 'konsole', 'title': 'Konsole', 'my-key': 'foobug'}
+{'instance': 'konsole', 'class': 'konsole', 'title': 'Konsole', 'my-key': 'foobaz'}
 ```
 That's it for a primer. See the end of that page for more examples.
 
