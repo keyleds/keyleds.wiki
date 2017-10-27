@@ -15,7 +15,7 @@ This project supports all Logitech USB keyboards, on most keyboard layouts. The 
     * Keypress [[feedback effect|Feedback plugin]].
 
 * Several plugins can be active at once, and [[composited|effect#compositing-plugins]] with alpha blending to build complex effects.
-* Effects can be controlled through the [[DBus interface]], if scripting is your thing.
+* Effects can be controlled through the [[DBus interface|DBus interface (scripting)]], if scripting is your thing.
 * Systemd **session support**, detecting user switches so multiple users can use the service without them fighting over keyboard control.
 * Supports **multi-keyboard** with different configuration per keyboard.
 
