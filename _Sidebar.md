@@ -15,8 +15,8 @@
 * [[Stars Plugin]]
 * [[Feedback Plugin]]
 # LUA Scripting
-* [[Getting Started]]
-* [[API Reference]]
+* [[Getting Started|LUA Introduction]]
+* [[API Reference|LUA API Reference]]
 # Other
 * [[Command-line Tool|keyledsctl]]
 * [[Python bindings]]
