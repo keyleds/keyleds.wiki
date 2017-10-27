@@ -14,6 +14,9 @@
 * [[Wave Plugin]]
 * [[Stars Plugin]]
 * [[Feedback Plugin]]
+# LUA Scripting
+* [[Getting Started]]
+* [[API Reference]]
 # Other
 * [[Command-line Tool|keyledsctl]]
 * [[Python bindings]]
