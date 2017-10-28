@@ -145,3 +145,6 @@ dbus-send --print-reply  --session --dest=org.etherdream.KeyledsService /Service
 ```
 Shazam! All of a sudden, keys run red instead of green. This commands sends a generic event to all running effects, with given data. Here, the event has two data entries: `effect`, which is set to `hello` and `color`, which is set to `red`. Our `onGenericEvent` handler receives the event, and updates the `color` variable with given color.
 
+***
+
+That should be enough to get you going. For more, see the [[API reference|LUA API reference]].
