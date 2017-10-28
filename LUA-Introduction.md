@@ -147,4 +147,4 @@ Shazam! All of a sudden, keys run red instead of green. This commands sends a ge
 
 ***
 
-That should be enough to get you going. For more, see the [[API reference|LUA API reference]].
+That should be enough to get you going. For more, see the [[API reference|LUA API reference]], or look at bundled [example LUA effects](https://github.com/spectras/keyleds/tree/master/keyledsd/effects).
