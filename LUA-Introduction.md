@@ -88,6 +88,60 @@ So what we do is, we create our own local buffer, start an independent animation
 ## More Drawing
 Let's modify our `hello.lua`:
 ```lua
+function hello(keyboard, color, delay)
+    local transparent = tocolor(0, 0, 0, 0)
 
+    while true do
+        for i=1,#keyleds.db do
+            local key = keyleds.db[i]
+            print("I am ", color, " walker, on key ", key)
+            keyboard[key] = color
+            wait(delay)
+            keyboard[key] = transparent
+        end
+    end
+end
+
+keyboard = RenderTarget:new()
+thread(hello, keyboard, tocolor('red'), 0.5)
+thread(hello, keyboard, tocolor('green'), 0.7)
+thread(hello, keyboard, tocolor('blue'), 0.9)
+function render(ms, target) target:blend(keyboard) end
 ```
-WIP
+Again, restart keyleds to reload the effect. You should now have three lights wandering around your keyboard at different speeds, and plenty output on the console to illustrate some concepts. What's new since previous example?
+* We use the `keyleds.db` object. This is a keyleds-provided, read-only object that describes all keys on the keyboard. Keys are in no special order, and they can be accessed by their index.
+* Each key is a read-only object that tells the name of the key, its identifier and its physical location on the keyboard.
+* It is possible to use a key object to index the keyboard buffer. In fact, it is the preferred way.
+* We start three different, co-existing instances of the animation, passing it extra parameters. This is a very powerful technique, allowing fire-and-forget triggering of multiple animations in event handlers. 
+
+# Reacting to events
+For now, keyleds expose three different types of events to LUA effects:
+* Keypresses (from current keyboard).
+* Generic events, sent through [[DBus|DBus Interface (scripting)]].
+* Context changes, for instance the user switching active windows. They are seldom used, since keyleds automatically swaps effects in and out depending on configured profiles.
+
+Receiving events is as simple as defining a function for the relevant event:
+```lua
+buffer = RenderTarget:new()
+color = tocolor("green")
+
+function onKeyEvent(key, isPress)
+    buffer[key] = fade(2, color)
+end
+
+function onGenericEvent(data)
+    if data.effect ~= "hello" then return end
+    newcolor = tocolor(data.color)
+    if newcolor then color = newcolor end
+end
+
+function render(ms, target) target:blend(buffer) end
+```
+In this effect, we don't use the animation system. Rather, whenever a key is pressed, we update the buffer. Noticed also the new `fade` function? It is used to set key color, but it will gradually fade key color over the specified duration.
+
+So this effect, everytime a key is pressed, will slowly turn it to green over 2 seconds. After some typing the whole keyboard will be green, which is not that fancy. Type this command in another terminal:
+```console
+dbus-send --print-reply  --session --dest=org.etherdream.KeyledsService /Service org.etherdream.keyleds.Service.sendGenericEvent dict:string:string:"effect","hello","color","red"
+```
+Shazam! All of a sudden, keys run red instead of green. This commands sends a generic event to all running effects, with given data. Here, the event has two data entries: `effect`, which is set to `hello` and `color`, which is set to `red`. Our `onGenericEvent` handler receives the event, and updates the `color` variable with given color.
+
