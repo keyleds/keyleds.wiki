@@ -23,13 +23,15 @@ Lastly, in addition to the keyleds API detailed below, some information about th
 * **`keyleds.db`:** an instance of **[[KeyDatabase|LUA API Reference#keydatabase]]**.
 
 ## Keyleds API
-<Work in progress>
+*work in progress*
+
 ### Globals
-fade
-print
-thread
-tocolor
-wait
+**`fade(duration [, startcolor], endcolor)`**
+**`print(...)`**
+**`thread(function[, ...])`**
+**`tocolor(string)`** or **`tocolor(red, green, blue[, alpha])`**
+**`wait(duration)`**
+
 ### Key
 ### KeyDatabase
 ### KeyGroup
