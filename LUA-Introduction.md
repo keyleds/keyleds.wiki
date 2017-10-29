@@ -1,24 +1,23 @@
 ## Enabling LUA support
-LUA support comes as a plugin. It has to be manually loaded in the configuration file. Simply add it to the pre-load list:
+LUA support comes as a plugin. It has to be manually loaded in the configuration file. Simply add it at the top, in the pre-load list:
 ```yaml
 plugins: [lua]
 ```
-This pre-load list is only read at service startup, so it has to be restarted after adding the line.
+This pre-load list is only read at service startup, so keyleds has to be restarted after adding the line.
 
-Once the lua plugin is loaded, every effect mentioned in the configuration file will attempt to load a matching LUA script. Therefore, lua script override regular plugins of the same name. Scripts are searched in keyledsd data directory, under `effects` sub-directory. This means the following paths, in order:
+Once the LUA plugin is loaded, it wil attempt to load effects mentioned in the configuration file as LUA scripts. Therefore, LUA scripts override regular plugins of the same name. Scripts are searched in keyledsd data directory, under `effects` sub-directory. This means the following paths, in order:
  * User's data path as defined by `$XDG_DATA_HOME`. Usually, `$HOME/.local/share/keyledsd/effects`
  * All directories in `$XDG_DATA_DIRS`.
  * System default directory, usually `/usr/share/keyledsd/effects`. This is where bundled scripts are installed.
 
-The first lua script found is used. If none is found, the effect manager will move on to regular plugin loading process.
+The first script found matching effect's name is used. If no LUA script is found, the effect manager will move on to regular plugin loading process.
 
 ## Our first LUA effect
-Let's start with the most simplistic lua script. Copy this into `$HOME/.local/share/keyledsd/effects/hello.lua`.
+Let's start with the most simplistic LUA script. Copy this into `$HOME/.local/share/keyledsd/effects/hello.lua`.
 ```lua
 print('hello')
 ```
-Now, for testing, in your [[configuration file]], let's create a profile that is always loaded and uses our script:
-
+Now, for testing, in your [[configuration file]], let's create a profile that is always loaded and uses our script. Here is a working, albeit simple configuration file for our tests:
 ```yaml
 plugins: [lua]
 effects:
@@ -35,7 +34,7 @@ profiles:
     __overlay__:
         effect: dev-test
 ```
-Let's start is and see whether it is loaded:
+Let's start keyleds and see whether our script is loaded:
 ```console
 $ killall keyledsd
 $ keyledsd -vv
@@ -78,12 +77,12 @@ Stop keyleds and restart it (effects are not auto-reloaded). Your keyboard shoul
 
 The animation function should be pretty obvious:
 * Assigning key names to the `keyboard` object changes that key to the specified color.
-* Colors are built using the `tocolor` function (it accepts names or 4 numbers between 0 and 1 specifying RGBA values).
-* The `wait` function waits for the specified amount of seconds. Values don't need to be integer.
+* Colors are built using the **[[tocolor|LUA API Reference#tocolor]]** function (it accepts names or 4 numbers between 0 and 1 specifying RGBA values).
+* The **[[wait|LUA API Reference#wait]]** function waits for the specified amount of seconds. Values don't need to be integer.
 
 The initialization code needs a bit more explanation. In order to display things, a LUA effect must have a `render` function. Keyleds calls it whenever it wants to refresh LED status. It receives the number of milliseconds elapsed since last call, and a buffer object to draw into, `target`. It is perfectly possible to draw into `target` directly, but it is often inconvenient. `render` is not allowed to wait, it must draw into `target` if it wants to, and return immediately.
 
-So what we do is, we create our own local buffer, start an independent animation routine telling it to draw into that buffer. Now when keyleds calls `render`, all it has to do is update the target using our local buffer.
+So what we do is, we create our own local buffer, start an independent animation routine with **[[thread function|LUA API Reference#thread]]**, telling it to draw into that buffer. Now when keyleds calls our `render`, all it has to do is update the target by [[blending|LUA API Reference#blend]] our local buffer into it.
 
 ## More Drawing
 Let's modify our `hello.lua`:
@@ -115,8 +114,8 @@ Again, restart keyleds to reload the effect. You should now have three lights wa
 * We start three different, co-existing instances of the animation, passing it extra parameters. This is a very powerful technique, allowing fire-and-forget triggering of multiple animations in event handlers. 
 
 # Reacting to events
-For now, keyleds expose three different types of events to LUA effects:
-* Keypresses (from current keyboard).
+For now, keyleds exposes three different types of events to LUA effects:
+* Key presses (from current keyboard).
 * Generic events, sent through [[DBus|DBus Interface (scripting)]].
 * Context changes, for instance the user switching active windows. They are seldom used, since keyleds automatically swaps effects in and out depending on configured profiles.
 
@@ -135,9 +134,13 @@ function onGenericEvent(data)
     if newcolor then color = newcolor end
 end
 
+function onContextChange(context)
+    -- we do not use it in this example
+end
+
 function render(ms, target) target:blend(buffer) end
 ```
-In this effect, we don't use the animation system. Rather, whenever a key is pressed, we update the buffer. Noticed also the new `fade` function? It is used to set key color, but it will gradually fade key color over the specified duration.
+In this effect, we don't use the **[[thread|LUA API Reference#thread]]**-based animation system. Rather, whenever a key is pressed, we update the buffer. Noticed also the new **[[fade|LUA API Reference#fade]]** function? It is used to set key color, but it will gradually fade key color over the specified duration.
 
 So this effect, everytime a key is pressed, will slowly turn it to green over 2 seconds. After some typing the whole keyboard will be green, which is not that fancy. Type this command in another terminal:
 ```console
