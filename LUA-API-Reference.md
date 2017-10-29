@@ -1,6 +1,6 @@
 In this page:
-* [[LUA Environment|LUA API Reference#LUA Environment]]
-* [[Keyleds API|LUA API Reference#Keyleds API]]
+* [[LUA Environment|LUA API Reference#lua-environment]]
+* [[Keyleds API|LUA API Reference#keyleds-api]]
 
 ## LUA environment
 Keyleds normally uses **luajit** engine, which implements LUA 5.1 with some newer features.
@@ -20,7 +20,7 @@ Lastly, in addition to the keyleds API detailed below, some information about th
 * **`keyleds.deviceSerial`:** serial number of the keyboard the script is attached to. Uniquely identifies the device.
 * **`keyleds.config`:** a table containing the effect configuration, from the configuration file.
 * **`keyleds.groups`:** a table containing all [[key groups|key group]] defined in the configuration file.
-* **`keyleds.db`:** an instance of **[[KeyDatabase|LUA API Reference#KeyDatabase]]**.
+* **`keyleds.db`:** an instance of **[[KeyDatabase|LUA API Reference#keydatabase]]**.
 
 ## Keyleds API
 <Work in progress>
