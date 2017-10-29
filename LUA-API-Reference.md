@@ -26,14 +26,24 @@ Lastly, in addition to the keyleds API detailed below, some information about th
 *work in progress*
 
 ### Globals
-**`fade(duration [, startcolor], endcolor)`**
-**`print(...)`**
-**`thread(function[, ...])`**
-**`tocolor(string)`** or **`tocolor(red, green, blue[, alpha])`**
-**`wait(duration)`**
+* **`fade(duration [, startcolor], endcolor)`:**
+* **`print(...)`:**<br>Write an arbitrary list of objects to keyleds' debugging output (as priority I, so it requires using `keyleds -vv` to see the output).
+* **`thread(function[, ...])`:**<br>Start a new animation thread. The given `function` will run in the keyleds' rendering thread and be allowed to use `wait()`. This is mostly useful to write animations in a sequential way. Any additional arguments to `thread` are passed to the animation function.
+* **`tocolor(string)`** or **`tocolor(red, green, blue[, alpha])`:**<br>Create a color object from the description. It may be either a string, in which case it will be parsed according to [[usual rules|color]], or numeric values between 0 and 1. Return the color, or `nil` on error.
+* **`wait(duration)`:**<br>Suspend the calling function for `duration` seconds. Can only be used within functions started using `thread()`.
 
 ### Key
+Cannot be created. Used by `KeyDatabase`, `KeyGroup` and `onKeyEvent`.
+
 ### KeyDatabase
+Cannot be created. One instance is pre-defined as `keyleds.db`.
+
 ### KeyGroup
+Cannot be created. The table of defined keygroups is pre-defined as `keyleds.groups`.
+
 ### RenderTarget
+* **`RenderTarget:new()`**:<br>Create a new buffer and return it. The buffer is initially fully transparent.
+* **`RenderTarget:blend(source)`**:<br>Blend `source` render target into this target. This uses [alpha compositing](https://en.wikipedia.org/wiki/Alpha_compositing), so that key colors with an alpha value of `1` are completely opaque and copied as is, while key colors with an alpha value of `0` are fully transparent and do not touch the target color at all.
+
 ### RGBAColor
+Created through `tocolor()` global function.
