@@ -46,6 +46,8 @@ Cannot be created. One instance is pre-defined as `keyleds.db`. It behaves as a 
 * **`keyleds.db[i]`** returns the `Key` object of key at index `i`. As with normal tables, if `i` is negative, it counts from the end of the database.
 
 The `KeyDatabase` object also has the following methods:
+* **`KeyDatabase:angle(a, b)`**:<br>Return the angle key `b` is, seen from `a`. For instance, if `b` is on the right side of `a`, that is `0`. If it's right above, that is `π/2`, etc.
+* **`KeyDatabase:distance(a, b)`**:<br>Return the distance between two keys.
 * **`KeyDatabase:findKeyCode(code)`**:<br>Lookup a linux event code in the database and return either the matching `Key` object or `nil` if connected keyboard does not have such a key.
 * **`KeyDatabase:findName(name)`**:<br>Lookup a key name or glyph name in the database and return either the matching `Key` object or `nil` if connected keyboard does not have such a key.
 
