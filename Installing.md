@@ -16,7 +16,7 @@ Install from the [official PPA](https://launchpad.net/~spectras/+archive/ubuntu/
 ### Debian
 Package for Debian currently needs sponsorship from a sanctioned developer. See the [mentors page](https://mentors.debian.net/package/keyleds) for details. In the meantime it can be built with package building scripts:
 
-    apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev qtbase5-dev
+    apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev qtbase5-dev libluajit-5.1-dev
     curl -sL https://github.com/spectras/keyleds/archive/v0.7.1.tar.gz|tar xzf -
     mv keyleds-*/ keyleds/
     tar czf keyleds_0.7.1.orig.tar.gz --exclude=debian keyleds
