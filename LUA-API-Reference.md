@@ -72,6 +72,8 @@ Writing a color to a key slot currently running an animation is undefined.
 At last, `RenderTarget` has the following methods:
 * **`RenderTarget:new()`**:<br>Create a new buffer and return it. The buffer is initially fully transparent.
 * **`RenderTarget:blend(source)`**:<br>Blend `source` render target into this target. This uses [alpha compositing](https://en.wikipedia.org/wiki/Alpha_compositing), so that key colors with an alpha value of `1` are completely opaque and copied as is, while key colors with an alpha value of `0` are fully transparent and do not touch the target color at all.
+* **`RenderTarget:fill(color)`**:<br>Fill the buffer with the given color.
+* **`RenderTarget:multiply(source)`**:<br>Multiply `source` render target into this target. This is a plain multiplication of red, green and blue channels. Source's alpha channel is unused and target alpha channel is untouched.
 
 ### RGBAColor
 Created through [`tocolor()`](#globals) global function. It is a regular table, with the following extra properties:
@@ -79,3 +81,6 @@ Created through [`tocolor()`](#globals) global function. It is a regular table, 
 * If `c` is a color, then `c.red`, `c.green`, `c.blue` and `c.alpha` are aliases for `c[1]`, `c[2]`, `c[3]` and `c[4]` respectively.
 * Color values must be in range *[0, 1]*.
 * Colors can be compared for equality: if `a` and `b` are colors, then `a == b` is equivalent to `(a.red == b.red and a.green == b.green and a.blue == b.blue and a.alpha == b.alpha)`. Note those are exact equality comparisons with no epsilon.
+* Colors can be added together: `a + b` is equivalent to `tocolor(a.red + b.alpha*b.red, a.green + b.alpha*b.green, a.blue + b.alpha*b.blue, a.alpha)`.
+* Colors can be subtracted from one another: `a - b` is equivalent to `tocolor(a.red - b.alpha*b.red, a.green - b.alpha*b.green, a.blue - b.alpha*b.blue, a.alpha)`.
+* Colors can be divided or multiplied by a number. The resulting color has all color components divided or multiplied by that number, except alpha channels which remains untouched.
