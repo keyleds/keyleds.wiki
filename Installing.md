@@ -41,6 +41,11 @@ For Rawhide:
     dnf config-manager --add-repo https://download.opensuse.org/repositories/home:/spectras/Fedora_Rawhide/home:spectras.repo
     dnf install keyleds
 
+For Fedora 27:
+
+    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_27/home:spectras.repo
+    dnf install keyleds
+
 For Fedora 26:
 
     dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_26/home:spectras.repo
