@@ -1,4 +1,4 @@
-Python3 bindings are incomplete, but should be workable. They interact with the keyboard directly, using the included C library. That means that, though they will work fine with the service running, changing led state is pointless as the service will change them back immediately.
+Python3 bindings are incomplete, but should be workable. They interact with the keyboard directly, using the included C library. That means that, though they will work fine with the service running, changing led state is pointless as the service will change them back immediately. If you want to interact with the service in python, use the [[DBus interface|DBus interface (scripting)]] instead.
 
 To use the bindings, simply build the project and copy `pykeyleds.so` into your python project. It is purposefully not included in prepackaged distributions, to avoid additional dependencies. This is not set in stone though, if there is interest in a packaged version, please open a ticket.
 
