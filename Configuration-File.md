@@ -10,7 +10,7 @@ While reading this page, keep the **[example configuration file](https://github.
 ## Path
 keyledsd follows the [XDG basedir specification](https://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html). This means that when starting up, keyledsd looks for a configuration file named `keyledsd.conf` in the following locations:
 * Your `$XDG_CONFIG_HOME` directory. If not set, it resolves to`$HOME/.config/keyledsd.conf`.
-* Each directory defined in ̀$XDG_CONFIG_DIRS`, in order.
+* Each directory defined in `$XDG_CONFIG_DIRS`, in order.
 * Lastly, the `/etc/keyledsd.conf` file. This file is shipped in keyleds packages, including example configuration.
 
 The first configuration file found is used. This means putting a configuration file in `$HOME/.config/keyledsd.conf` overrides the system-wide configuration file.
