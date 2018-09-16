@@ -19,10 +19,10 @@ Package for Debian currently needs sponsorship from a sanctioned developer. See 
     apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev qtbase5-dev libluajit-5.1-dev
     curl -sL https://github.com/spectras/keyleds/archive/v0.7.7.tar.gz|tar xzf -
     mv keyleds-*/ keyleds/
-    tar czf keyleds_0.7.7.orig.tar.gz --exclude=debian keyleds
+    tar czf keyleds_0.7.8.orig.tar.gz --exclude=debian keyleds
     cd keyleds && dpkg-buildpackage -us -uc -d
 
-Replace the `0.7.7` with the version you want to install. See [this page](https://github.com/spectras/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_0.7.7-1_amd64.deb`.
+Replace the `0.7.8` with the version you want to install. See [this page](https://github.com/spectras/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_0.7.8-1_amd64.deb`.
 
 I am very sorry for the inconvenience. If you know some sanctioned Debian developers, please let them know `keyleds` needs a sponsor!
 
