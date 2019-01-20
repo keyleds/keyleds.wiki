@@ -1,3 +1,7 @@
+Keyleds features an embedded LUA interpreter to write custom animations.
+
+We will write a simple one together in this guide.
+
 ## Enabling LUA support
 LUA support comes as a plugin. It has to be manually loaded in the configuration file. Simply add it at the top, in the pre-load list:
 ```yaml
