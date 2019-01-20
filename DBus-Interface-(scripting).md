@@ -1,5 +1,7 @@
 While running, keyledsd exposes a [DBus](https://en.wikipedia.org/wiki/D-Bus) interface, allowing external programs and scripts to manipulate it.
 
+**⚠️ For custom animations, you want the [[LUA scripting guide|LUA-Introduction]] instead.⚠️**
+
 * Go straight to [[interface documentation|DBus Interface (scripting)#exposed-interfaces]].
 * Or see a few [[examples|DBus Interface (scripting)#dbus-send-examples]].
 
