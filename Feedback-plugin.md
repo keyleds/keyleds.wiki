@@ -6,13 +6,16 @@ The animation has a transparent background, so it can be stacked on top of other
 ## Sample configuration
 ```yaml
 - plugin: feedback
-  duration: 4000
+  sustain: 1000
+  decay: 2000
   color: ff3f3f
 ```
 
 ## Options
+After being pressed, the keys will switch to a color for some time, then slowly go back to normal.
 
-* **`duration`**: how long the keys take to fade out to complete transparency, in milliseconds.
+* **`sustain`**: how long the keys remain at `color` after being pressed, in milliseconds.
+* **`decay`**: how long the keys take to fade out to complete transparency, in milliseconds.
 * **`color`**: the [[color]] of pressed keys at the beginning of the effect. May be translucide. If omitted, defaults to fully opaque white.
 
 ## Notes
