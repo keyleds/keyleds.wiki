@@ -25,3 +25,18 @@ To do so, simply add a `groups` entry to an [[effect]]. Key groups defined there
 * Unknown key names are ignored with a warning in the log output. The assumption is the key in question could be intended for another device. This allows using the same group for several keyboards.
 * Valid key names can come either from the [layout file](https://github.com/spectras/keyleds/tree/master/keyledsd/layouts) of from the [built-in list](https://github.com/spectras/keyleds/blob/master/libkeyleds/src/strings.c#L86).
 * Starting the service debug output (`keyledsd -vvv`) will display all pressed keys, which might be useful when building one's configuration.
+
+## Advanced group definition
+
+Starting from version 0.9, nested key group definitions are supported:
+```yaml
+groups:
+    letters:
+        upper: [q, w, e, r, t, y, u, i, o, p]
+        middle: [a, s, d, f, g, h, j, k, l]
+        lower: [z, x, c, v, b, n, m]
+```
+This definition creates 4 groups:
+
+ * `upper`, `middle` and `lower` with their listed keys.
+ * `letters`, which contains all the keys listed in its nested groups.
