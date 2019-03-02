@@ -17,12 +17,12 @@ Install from the [official PPA](https://launchpad.net/~spectras/+archive/ubuntu/
 Package for Debian currently needs sponsorship from a sanctioned developer. See the [mentors page](https://mentors.debian.net/package/keyleds) for details. In the meantime it can be built with package building scripts:
 
     apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev libluajit-5.1-dev libuv1-dev libsystemd-dev
-    curl -sL https://github.com/spectras/keyleds/archive/v0.8.0.1.tar.gz|tar xzf -
+    curl -sL https://github.com/spectras/keyleds/archive/v1.0.0.tar.gz|tar xzf -
     mv keyleds-*/ keyleds/
-    tar czf keyleds_0.8.0.1.orig.tar.gz --exclude=debian keyleds
+    tar czf keyleds_1.0.0.orig.tar.gz --exclude=debian keyleds
     cd keyleds && dpkg-buildpackage -us -uc -d
 
-Replace the `0.8.0.1` with the version you want to install. See [this page](https://github.com/spectras/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_0.8.0.1-1_amd64.deb`.
+Replace the `1.0.0` with the version you want to install. See [this page](https://github.com/spectras/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_1.0.0-1_amd64.deb`.
 
 I am very sorry for the inconvenience. If you know some sanctioned Debian developers, please let them know `keyleds` needs a sponsor!
 
@@ -73,7 +73,7 @@ Building keyleds requires the following dependencies to be installed:
 
 For instance, the following one-liner should get you up and running on debian systems:
 ```bash
-sudo apt-get install build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev qtbase5-dev
+sudo apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev libluajit-5.1-dev libuv1-dev libsystemd-dev
 ```
 Then build the project with the following command:
 ```bash
