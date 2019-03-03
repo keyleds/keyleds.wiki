@@ -4,6 +4,8 @@ It will only dim effects that come **before** it, so either:
  * put it at the bottom of the effect list you want it applied to.
  * or put in in the special `__overlay__` [[profile|Configuration File#profiles]], that is automatically appended to all other effects.
 
+*This effect requires LUA support.*
+
 ## Sample configuration
 ```yaml
 effects:
