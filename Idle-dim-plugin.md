@@ -2,7 +2,7 @@ This effect dims the keyboard when not typing.<br>
 
 It will only dim effects that come **before** it, so either:
  * put it at the bottom of the effect list you want it applied to.
- * or put in in the special `__overlay__` [profile](https://github.com/spectras/keyleds/wiki/Configuration-File#profiles), that is automatically appended to all other effects.
+ * or put in in the special `__overlay__` [[profile|Configuration File#profiles]], that is automatically appended to all other effects.
 
 ## Sample configuration
 ```yaml
