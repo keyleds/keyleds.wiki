@@ -1,4 +1,4 @@
-This plugin implements a keyboard-wide feedback effect.<br>
+Responds to keypresses.<br>
 When the keys are pressed or released by the user, they turn on in the specified [[color]], then slowly fade back to transparent.
 
 The animation has a transparent background, so it can be stacked on top of other plugins. If nothing is wanted behind, use the [[fill plugin]] with whatever background color you want.
