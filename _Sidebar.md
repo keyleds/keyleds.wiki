@@ -13,6 +13,7 @@
 * [[Feedback|feedback plugin]]
 * **[[Fill|fill plugin]]**
 * [[Idle dim|idle dim plugin]]
+* [[Reactive lines|reactive lines plugin]]
 * [[Stars|stars plugin]]
 * [[Wave|wave plugin]]
 # LUA Scripting
