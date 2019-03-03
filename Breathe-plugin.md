@@ -5,7 +5,7 @@ The animation has a transparent background. If nothing is wanted behind, use the
 
 ## Sample configuration
 ```yaml
-- plugin: breathe
+- effect: breathe
   group: some-key-group
   period: 4000
   color: green
