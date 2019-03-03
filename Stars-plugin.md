@@ -5,17 +5,15 @@ The animation has a transparent background, letting whatever is below show throu
 
 ## Sample configuration
 ```yaml
-- plugin: stars
+- effect: stars
   group: some-key-group
   number: 20
   duration: 3000
-  color0: white
-  color1: yellow
-  color2: beige
+  colors: [white, yellow, beige]
 ```
 ## Options
 
 * **`group`**: the name of a [[key group]] to play the animation in. If missing, the animation will use the whole keyboard.
 * **`number`**: the number of stars that should be seen at any given time.
 * **`duration`**: how long a star takes to decay, in milliseconds. At the end of that duration, the spot it was lighting is fully transparent again and a new star spawns at a random location.
-* **`colorN`**: where `N` starts with `0` and increments. The possible [[colors|color]] for a newly born star. If more than one is specified, the color is picked randomly within the list. On the other hand, if no color is specified, a random RGB color is picked.
+* **`colors`**: the possible [[colors|color]] for a newly born star. If more than one is specified, the color is picked randomly within the list. On the other hand, if no color is specified, a random RGB color is picked.
