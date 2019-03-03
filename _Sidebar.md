@@ -16,6 +16,7 @@
 * [[Reactive lines|reactive lines plugin]]
 * [[Stars|stars plugin]]
 * [[Wave|wave plugin]]
+* [[Whack-a-mole|whack a mole]]
 # LUA Scripting
 * [[Getting Started|LUA Introduction]]
 * [[API Reference|LUA API Reference]]
