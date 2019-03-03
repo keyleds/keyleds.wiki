@@ -9,11 +9,12 @@
 * [[Colors|color]]
 * [[Lookups|lookup]]
 # Animation Plugins
-* [[Fill Plugin]]
-* [[Breathe Plugin]]
-* [[Wave Plugin]]
-* [[Stars Plugin]]
-* [[Feedback Plugin]]
+* [[Breathe|breathe plugin]]
+* [[Feedback|feedback plugin]]
+* **[[Fill|fill plugin]]**
+* [[Idle dim|idle dim plugin]]
+* [[Stars|stars plugin]]
+* [[Wave|wave plugin]]
 # LUA Scripting
 * [[Getting Started|LUA Introduction]]
 * [[API Reference|LUA API Reference]]
