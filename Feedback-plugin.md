@@ -5,7 +5,7 @@ The animation has a transparent background, so it can be stacked on top of other
 
 ## Sample configuration
 ```yaml
-- plugin: feedback
+- effect: feedback
   sustain: 1000
   decay: 2000
   color: ff3f3f
