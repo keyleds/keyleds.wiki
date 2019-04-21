@@ -17,12 +17,12 @@ Install from the [official PPA](https://launchpad.net/~spectras/+archive/ubuntu/
 Package for Debian currently needs sponsorship from a sanctioned developer. See the [mentors page](https://mentors.debian.net/package/keyleds) for details. In the meantime it can be built with package building scripts:
 
     apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev libudev-dev libx11-dev libxi-dev libxml2-dev libyaml-dev libluajit-5.1-dev libuv1-dev libsystemd-dev
-    curl -sL https://github.com/keyleds/keyleds/archive/v1.0.0.tar.gz|tar xzf -
+    curl -sL https://github.com/keyleds/keyleds/archive/v1.1.0.tar.gz|tar xzf -
     mv keyleds-*/ keyleds/
-    tar czf keyleds_1.0.0.orig.tar.gz --exclude=debian keyleds
+    tar czf keyleds_1.1.0.orig.tar.gz --exclude=debian keyleds
     cd keyleds && dpkg-buildpackage -us -uc -d
 
-Replace the `1.0.0` with the version you want to install. See [this page](https://github.com/keyleds/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_1.0.0-1_amd64.deb`.
+Replace the `1.1.0` with the version you want to install. See [this page](https://github.com/keyleds/keyleds/releases) for the latest releases. This should build the package, which you can then install with: `dpkg -i keyleds_1.1.0-1_amd64.deb`.
 
 I am very sorry for the inconvenience. If you know some sanctioned Debian developers, please let them know `keyleds` needs a sponsor!
 
@@ -41,14 +41,14 @@ For Rawhide:
     dnf config-manager --add-repo https://download.opensuse.org/repositories/home:/spectras/Fedora_Rawhide/home:spectras.repo
     dnf install keyleds
 
-For Fedora 27:
+For Fedora 29:
 
-    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_27/home:spectras.repo
+    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_29/home:spectras.repo
     dnf install keyleds
 
-For Fedora 26:
+For Fedora 28:
 
-    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_26/home:spectras.repo
+    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_28/home:spectras.repo
     dnf install keyleds
 
 ### ArchLinux
@@ -77,7 +77,7 @@ sudo apt-get install devscripts dpkg-dev build-essential cmake linux-libc-dev li
 ```
 Then build the project with the following command:
 ```bash
-cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make
+cd build && cmake -DCMAKE_BUILD_TYPE=MinSizeRel .. && make
 ```
 You may then install it with a good old:
 ```bash
