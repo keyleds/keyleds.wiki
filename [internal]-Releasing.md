@@ -12,3 +12,14 @@ git add -p
 git commit -m 'Update for version x.x.x'
 git push
 ```
+
+# OpenSUSE & Fedora
+
+From build system:
+```bash
+cd home\:spectras/keyleds/
+vi keyleds.spec
+wget https://github.com/spectras/keyleds/archive/vx.x.x/keyleds-x.x.x.tar.gz
+osc add keyleds-x.x.x.tar.gz
+osc commit   # Update for vx.x.x
+```
