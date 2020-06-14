@@ -41,14 +41,14 @@ For Rawhide:
     dnf config-manager --add-repo https://download.opensuse.org/repositories/home:/spectras/Fedora_Rawhide/home:spectras.repo
     dnf install keyleds
 
-For Fedora 29:
+For Fedora 32:
 
-    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_29/home:spectras.repo
+    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_32/home:spectras.repo
     dnf install keyleds
 
-For Fedora 28:
+For Fedora 31:
 
-    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_28/home:spectras.repo
+    dnf config-manager --add-repo  https://download.opensuse.org/repositories/home:/spectras/Fedora_31/home:spectras.repo
     dnf install keyleds
 
 ### ArchLinux
